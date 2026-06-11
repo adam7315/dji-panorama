@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>360° 空拍全景</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0a0a;
+      font-family: -apple-system, 'Microsoft JhengHei', sans-serif;
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 12px 20px;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      z-index: 10;
+    }
+    header .icon { font-size: 20px; }
+    header h1 { font-size: 15px; font-weight: 500; letter-spacing: 0.5px; }
+    header .meta { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.4); }
+    #panorama {
+      flex: 1;
+      width: 100%;
+    }
+    .hint {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.6);
+      color: rgba(255,255,255,0.7);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      pointer-events: none;
+      animation: fadeOut 3s ease 3s forwards;
+      z-index: 100;
+    }
+    @keyframes fadeOut { to { opacity: 0; } }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="icon">🚁</span>
+    <h1>360° 空拍全景</h1>
+    <span class="meta">2026 · DJI</span>
+  </header>
+  <div id="panorama"></div>
+  <div class="hint">拖曳滑鼠或手指滑動探索全景 · 滾輪縮放</div>
+
+  <script>
+    pannellum.viewer('panorama', {
+      type: 'equirectangular',
+      panorama: 'panorama.jpg',
+      autoLoad: true,
+      autoRotate: -1.5,
+      autoRotateInactivityDelay: 3000,
+      compass: false,
+      showFullscreenCtrl: true,
+      showZoomCtrl: true,
+      mouseZoom: true,
+      hfov: 100,
+      pitch: 0,
+      yaw: 0,
+      strings: {
+        loadButtonLabel: '載入全景',
+        loadingLabel: '載入中...',
+        bylineLabel: '',
+        noPanoramaError: '無法載入全景圖',
+        fileAccessError: '無法存取檔案',
+        malformedURLError: '網址格式錯誤',
+        iOS8WebGLError: '不支援此功能',
+        genericWebGLError: '不支援 WebGL',
+        textureSizeError: '圖片尺寸超過限制',
+        unknownError: '未知錯誤'
+      }
+    });
+  </script>
+</body>
+</html>
